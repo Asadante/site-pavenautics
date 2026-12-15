@@ -7,15 +7,13 @@ The company site for pavenautics.com: plain HTML, CSS and JavaScript with no bui
 | Address | File | What it is |
 |---|---|---|
 | `/` | `index.html` | Home: what Pavenautics makes, how to get a quote, careers |
-| `/about/` | `about/index.html` | Who we are, how we work, our standard |
-| `/capabilities/` | `capabilities/index.html` | The five steps of an order, the four teams, what to send for a quote |
 | `/careers/` | `careers/index.html` | The "We're hiring" page (it keeps its own styles and scripts inside the file) |
 | `/contact/` | `contact/index.html` | Email addresses and the quote request form |
 | any missing address | `404.html` | "We can't find that page" |
 
-`assets/site.css` and `assets/site.js` are shared by every page except Careers. `assets/` also holds the logo (colour and white), the favicon and the home-screen icon. `share-home.png` and `share.png` are the pictures shown when a link is shared (site and careers page).
+`assets/site.css` and `assets/site.js` are shared by Home, Contact and the 404 page. Careers keeps its own styles and scripts inside its file. `assets/` also holds the logo (colour and white), the favicon and the home-screen icon. `share-home.png` and `share.png` are the pictures shown when a link is shared (site and careers page).
 
-The wing rib on the home page and the lug fitting are drawn in code as SVG, so they stay sharp at every size and need no image files.
+The wing rib and the lug fitting on the home page are drawn in code as SVG, so they stay sharp at every size and need no image files.
 
 ## Changing the words or the contact details
 
@@ -29,7 +27,7 @@ The quote form does not need a server: it checks what was typed and opens the vi
 
 ## Hosting
 
-GitHub Pages serves this repository. After merging to `main`, make sure Pages publishes from `main` (Settings, then Pages, then "Deploy from a branch", branch `main`, folder `/ (root)`), or push the same commit to `gh-pages` (`git push origin main:gh-pages`) if Pages still publishes from that branch.
+GitHub Pages serves this repository (`Asadante/site-pavenautics`) from the `main` branch: Settings, then Pages, then "Deploy from a branch", branch `main`, folder `/ (root)`. Until the custom domain is set up, the site is at https://asadante.github.io/site-pavenautics/.
 
 ### Custom domain (pavenautics.com)
 
