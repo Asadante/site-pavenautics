@@ -15,6 +15,14 @@
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
   }
 
+  /* Home: the logo eases from its larger size to the usual one over the first stretch of scroll */
+  if (nav && document.body.classList.contains('home')) {
+    let tick = 0;
+    const setShrink = () => { tick = 0; root.style.setProperty('--shrink', Math.min(1, Math.max(0, scrollY / 180)).toFixed(3)); };
+    addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(setShrink); }, { passive: true });
+    setShrink();
+  }
+
   /* small screens: the links fold into a menu under the bar */
   const menuBtn = document.getElementById('nav-toggle'), menu = document.getElementById('nav-menu');
   if (nav && menuBtn && menu) {
