@@ -11,11 +11,13 @@ The company site for pavenautics.com: plain HTML, CSS and JavaScript with no bui
 | `/contact/` | `contact/index.html` | Email addresses (general and jobs) |
 | any missing address | `404.html` | "We can't find that page" |
 
-`assets/site.css` and `assets/site.js` are shared by Home, Contact and the 404 page. `assets/flow.js` draws the home page's moving air. Careers keeps its own styles and scripts inside its file. `assets/` also holds the logo (colour and white), the favicon and the home-screen icon. `share-home.png` and `share.png` are the pictures shown when a link is shared (site and careers page).
+`assets/site.css` and `assets/site.js` are shared by Home, Contact and the 404 page. `assets/flow.js` draws the home page's moving air. Careers keeps its own styles and scripts inside its file. `assets/` also holds the logo (colour and white), the favicon, the home-screen icon and the mouse pointer images (`cursor*.png`). `share-home.png` and `share.png` are the pictures shown when a link is shared (site and careers page).
 
-The home page hero is drawn live in code (`assets/flow.js`): one wing seen from above, coming in from the right edge, with the air coming down over it. Green time lines move with the air and run ahead over the top of the wing, and a vortex trails from the tip. The drawing clears softly round the text. The careers page shows air flowing round a wing section, seen side on. Both animations stay still for anyone whose device asks for reduced motion, and stop while off screen.
+The home page hero is drawn live in code (`assets/flow.js`): one wing seen from above, coming in from the right edge, with the air coming down over it. Green time lines move with the air and run ahead over the top of the wing, and a vortex trails from the tip. The flap runs out and back and the aileron works up and down, and the air answers them: the time lines run further ahead behind a surface that is down, the extended flap sheds a vortex from its outer end, and the tip vortex grows and shrinks with the aileron. A mouse moving over the hero pushes the air aside, as on the careers page. The drawing clears softly round the text. The careers page shows air flowing round a wing section, seen side on. Both animations stay still for anyone whose device asks for reduced motion, and stop while off screen.
 
-On Home the logo starts larger and eases to its usual size as the page scrolls (`.home` in `site.css`, `--shrink` set by `site.js`).
+On Home the logo starts 20% larger and lower, half way between the top of the page and the headline, and eases up into the bar at its usual size as the page scrolls (`.home` in `site.css`; `--shrink` and `--logo-drop` set by `site.js`).
+
+On screens with a mouse, every page uses a paper-plane pointer drawn after the arrowhead in the logo, green and navy, which turns all green over links and buttons. Phones and tablets keep their usual touch behaviour.
 
 The pages link `site.css`, `site.js` and `flow.js` with a `?v=` fingerprint of the file's contents. When any of them changes, update its fingerprint in every page that links it (any new value works, such as the date), so browsers fetch the new file instead of reusing an old copy with the new page.
 
