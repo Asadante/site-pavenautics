@@ -13,6 +13,12 @@ The company site for pavenautics.com: plain HTML, CSS and JavaScript with no bui
 
 `assets/site.css` and `assets/site.js` are shared by Home, Contact and the 404 page. `assets/flow.js` draws the home page's moving air. Careers keeps its own styles and scripts inside its file. `assets/` also holds the logo (colour and white), the favicon, the home-screen icon and the mouse pointer images (`cursor*.png`). `share-home.png` and `share.png` are the pictures shown when a link is shared (site and careers page).
 
+### Link previews (WhatsApp, LinkedIn, Slack and the like)
+
+Each page's `<head>` has Open Graph and Twitter tags: title, description, address and a 1200x630 picture. Chat apps read these without running any script, so every address in them has to be absolute and has to serve the site. While the site is only on GitHub Pages they use `https://asadante.github.io/site-pavenautics/`. Once pavenautics.com points at the site, replace that address with `https://pavenautics.com/` in all four pages (`index.html`, `careers/index.html`, `contact/index.html`, `404.html`). Keep each picture under about 300 KB, as WhatsApp skips larger ones.
+
+Chat apps keep a preview for a while after the first time a link is shared. To see a change straight away, share the link with something new on the end, such as `?v=2`.
+
 The home page hero is drawn live in code (`assets/flow.js`): one wing seen from above, coming in from the right edge, with the air coming down over it. Green time lines move with the air and run ahead over the top of the wing, and a vortex trails from the tip. The flap runs out and back and the aileron works up and down, and the air answers them: the time lines run further ahead behind a surface that is down, the extended flap sheds a vortex from its outer end, and the tip vortex grows and shrinks with the aileron. A mouse moving over the hero pushes the air aside, as on the careers page. The drawing clears softly round the text. The careers page shows air flowing round a wing section, seen side on. Both animations stay still for anyone whose device asks for reduced motion, and stop while off screen.
 
 On Home the logo starts 20% larger and lower, half way between the top of the page and the headline, and eases up into the bar at its usual size as the page scrolls (`.home` in `site.css`; `--shrink` and `--logo-drop` set by `site.js`).
@@ -54,5 +60,6 @@ GitHub Pages serves this repository (`Asadante/site-pavenautics`) from the `main
    Any existing A, AAAA or CNAME record for `@` or `www` that points somewhere else has to be removed, or visitors will be sent to two places.
 2. In Settings, then Pages, type `pavenautics.com` under "Custom domain" and press Save. GitHub adds a `CNAME` file to the branch for you.
 3. Once the DNS check turns green (from a few minutes up to a day), tick "Enforce HTTPS".
+4. Switch the link-preview addresses to pavenautics.com (see "Link previews" above).
 
 The 404 page links to `/assets/...` from the site root, so it shows correctly once the site is on pavenautics.com.
