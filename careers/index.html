@@ -245,8 +245,7 @@ p{text-wrap:pretty}
     <a class="logo" href="../"><img src="../assets/pavenautics-logo.webp" width="720" height="351" alt="Pavenautics home"></a>
     <div class="nav__right">
       <nav class="nav__links" aria-label="Main">
-        <a href="../about/" data-about>About</a>
-        <a href="../capabilities/">Capabilities</a>
+        <a href="../">Home</a>
         <a href="./" aria-current="page">Careers</a>
         <a href="../contact/" data-contact>Contact</a>
       </nav>
@@ -257,8 +256,7 @@ p{text-wrap:pretty}
   <div class="nav__menu" id="nav-menu" hidden>
     <div class="wrap">
       <nav aria-label="Main">
-        <a href="../about/" data-about>About</a>
-        <a href="../capabilities/">Capabilities</a>
+        <a href="../">Home</a>
         <a href="./" aria-current="page">Careers</a>
         <a href="../contact/" data-contact>Contact</a>
       </nav>
@@ -360,8 +358,7 @@ p{text-wrap:pretty}
       <a class="logo" href="#top"><img src="../assets/pavenautics-logo-white.webp" width="720" height="351" alt="Pavenautics, back to top" loading="lazy"></a>
       <nav aria-label="Footer">
         <a href="../contact/#careers" data-portal>Open roles</a>
-        <a href="../about/" data-about>About</a>
-        <a href="../capabilities/">Capabilities</a>
+        <a href="../">Home</a>
         <a href="../contact/" data-contact>Contact</a>
       </nav>
       <p>&copy; <span id="year">2026</span> Pavenautics</p>
@@ -375,7 +372,6 @@ p{text-wrap:pretty}
    --------------------------------------------------------------- */
 // Until there is a careers portal, "See open roles" goes to the Contact page's careers section.
 const PORTAL_URL = '../contact/#careers';
-const ABOUT_URL = '../about/';       // the company's About page
 const CONTACT_URL = '../contact/';   // the company's Contact page
 
 (() => {
@@ -384,7 +380,6 @@ const CONTACT_URL = '../contact/';   // the company's Contact page
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   document.querySelectorAll('[data-portal]').forEach(a => { a.href = PORTAL_URL; });
-  document.querySelectorAll('[data-about]').forEach(a => { a.href = ABOUT_URL; });
   document.querySelectorAll('[data-contact]').forEach(a => { a.href = CONTACT_URL; });
   const yr = document.getElementById('year'); if (yr) yr.textContent = new Date().getFullYear();
 

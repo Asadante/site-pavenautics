@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------
-   Pavenautics: shared behaviour for Home, About, Capabilities,
-   Contact and the 404 page. No libraries, no build step.
+   Pavenautics: shared behaviour for Home, Contact and the 404 page.
+   No libraries, no build step.
    --------------------------------------------------------------- */
 (() => {
   'use strict';
@@ -60,68 +60,6 @@
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, { threshold: .35 });
     io.observe(svg);
   });
-
-  /* the route: as the section comes up the screen the line runs from station to station
-     and each dot lights as the line reaches it; it follows the scroll both ways */
-  document.querySelectorAll('[data-route]').forEach(route => {
-    const fill = route.querySelector('.route__fill');
-    const dots = [...route.querySelectorAll('.route__dot')];
-    if (!fill || !dots.length) return;
-    const n = dots.length;
-    const set = p => {
-      route.style.setProperty('--p', p.toFixed(3));
-      dots.forEach((d, i) => d.classList.toggle('is-on', p >= (n === 1 ? 0 : i / (n - 1)) - .001));
-    };
-    if (reduced.matches) { set(1); return; }
-    if (route.dataset.route === 'load') {
-      // in a hero: run once after the entrance, station by station
-      let p = 0; const t0 = performance.now() + 900, dur = 2600;
-      const tick = now => { p = Math.min(1, Math.max(0, (now - t0) / dur)); set(1 - Math.pow(1 - p, 3)); if (p < 1) requestAnimationFrame(tick); };
-      set(0); requestAnimationFrame(tick); return;
-    }
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const r = route.getBoundingClientRect(), vh = innerHeight;
-      const p = Math.min(1, Math.max(0, (vh * .9 - r.top) / (vh * .55)));
-      set(p);
-    };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    addEventListener('resize', update); update();
-  });
-
-  /* the statement: its words turn to ink as it crosses the middle of the screen */
-  const wh = document.querySelector('[data-wh]');
-  if (wh && !reduced.matches) {
-    const wrapWords = el => {
-      [...el.childNodes].forEach(node => {
-        if (node.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          node.nodeValue.split(/(\s+)/).forEach(part => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) frag.append(part);
-            else { const s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.append(s); }
-          });
-          node.replaceWith(frag);
-        } else if (node.nodeType === 1) wrapWords(node);
-      });
-    };
-    wrapWords(wh);
-    const words = [...wh.querySelectorAll('.w')];
-    wh.closest('section').classList.add('wh');
-    let last = -1, ticking = false;
-    const update = () => {
-      ticking = false;
-      const r = wh.getBoundingClientRect(), vh = innerHeight;
-      const start = vh * .85, end = vh * .45;
-      const t = Math.min(1, Math.max(0, (start - r.top) / Math.max(1, (start - end) + r.height)));
-      const k = Math.round(t * words.length);
-      if (k === last) return; last = k;
-      words.forEach((w, i) => w.classList.toggle('is-on', i < k));
-    };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    addEventListener('resize', update); update();
-  }
 
   /* the quote form: a static site cannot send mail by itself, so the form checks
      what was typed and opens the visitor's email app with the request written out */
