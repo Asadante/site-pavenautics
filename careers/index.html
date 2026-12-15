@@ -148,13 +148,6 @@ p{text-wrap:pretty}
 .hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:26px}
 .stage{position:relative;min-height:320px;margin-top:clamp(4px,1.5vh,20px)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 90%,transparent 100%);mask-composite:intersect}
-.stage__ctrl{position:absolute;right:var(--gutter);bottom:40px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 14px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.92);color:var(--navy);font:500 13px var(--font);cursor:pointer;transition:border-color .2s,background-color .2s}
-.stage__ctrl:hover{border-color:var(--navy);background:#fff}
-.stage__ctrl svg{width:14px;height:14px}
-.stage__ctrl .play{display:none}
-.stage__ctrl[aria-pressed="true"] .play{display:block}
-.stage__ctrl[aria-pressed="true"] .pause{display:none}
-@media (prefers-reduced-motion:reduce){.stage__ctrl{display:none}}
 /* hero entrance, once on load */
 .js [data-enter] .rise{opacity:0;transform:translateY(22px)}
 .js.is-in [data-enter] .rise{opacity:1;transform:none;transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
@@ -164,7 +157,6 @@ p{text-wrap:pretty}
   .hero__actions{margin-top:22px;flex-direction:column;align-items:stretch}
   .hero__actions .btn{width:100%}
   .stage{min-height:300px}
-  .stage__ctrl{bottom:22px}
 }
 
 /* ---------- why work here: four reasons on a climb-out line ---------- */
@@ -279,11 +271,6 @@ p{text-wrap:pretty}
     </div>
     <div class="stage" id="stage">
       <canvas id="flow" aria-hidden="true"></canvas>
-      <button class="stage__ctrl" id="flow-toggle" type="button" aria-pressed="false" aria-label="Pause the animation">
-        <svg class="pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="2.6" height="10" rx="1" fill="currentColor"/><rect x="8.4" y="2" width="2.6" height="10" rx="1" fill="currentColor"/></svg>
-        <svg class="play" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.2v9.6a.6.6 0 0 0 .9.5l7.4-4.8a.6.6 0 0 0 0-1L4.9 1.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
-        <span class="stage__ctrl-label">Pause</span>
-      </button>
     </div>
   </section>
 
@@ -438,7 +425,7 @@ const CONTACT_URL = '../contact/';   // the company's Contact page
       const stop = () => { clearInterval(timer); timer = 0; };
       rot.set = on => { rot.on = on; on ? start() : stop(); };
       document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
-      setTimeout(() => { const t = document.getElementById('flow-toggle'); if (!t || t.getAttribute('aria-pressed') !== 'true') rot.set(true); }, 1200);   // after the hero has entered
+      setTimeout(() => rot.set(true), 1200);   // after the hero has entered
     }
   }
 
@@ -560,7 +547,6 @@ const CONTACT_URL = '../contact/';   // the company's Contact page
      --------------------------------------------------------------- */
   const canvas = document.getElementById('flow');
   const stage = document.getElementById('stage');
-  const toggle = document.getElementById('flow-toggle');
   if (!canvas || !canvas.getContext) return;
   const ctx = canvas.getContext('2d');
 
@@ -701,14 +687,6 @@ const CONTACT_URL = '../contact/';   // the company's Contact page
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) kick(); });
   reduced.addEventListener('change', () => { playing = !reduced.matches; revealT = reveal = 1; if (!playing) clock = clock || 1.9; rebuild(); });
 
-  toggle.addEventListener('click', () => {
-    playing = !playing;
-    toggle.setAttribute('aria-pressed', String(!playing));
-    toggle.setAttribute('aria-label', playing ? 'Pause the animation' : 'Play the animation');
-    rot.set(playing);
-    toggle.querySelector('.stage__ctrl-label').textContent = playing ? 'Pause' : 'Play';
-    kick();
-  });
 })();
 </script>
 </body>
