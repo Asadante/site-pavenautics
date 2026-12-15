@@ -6,14 +6,16 @@ The company site for pavenautics.com: plain HTML, CSS and JavaScript with no bui
 
 | Address | File | What it is |
 |---|---|---|
-| `/` | `index.html` | Home: the headline and the aviation standards Pavenautics complies with |
+| `/` | `index.html` | Home: the headline over air flowing round a wing, and the aviation standards Pavenautics complies with |
 | `/careers/` | `careers/index.html` | The "We're hiring" page (it keeps its own styles and scripts inside the file) |
 | `/contact/` | `contact/index.html` | Email addresses (general and jobs) |
 | any missing address | `404.html` | "We can't find that page" |
 
-`assets/site.css` and `assets/site.js` are shared by Home, Contact and the 404 page. Careers keeps its own styles and scripts inside its file. `assets/` also holds the logo (colour and white), the favicon and the home-screen icon. `share-home.png` and `share.png` are the pictures shown when a link is shared (site and careers page).
+`assets/site.css` and `assets/site.js` are shared by Home, Contact and the 404 page. `assets/flow.js` draws the home page's moving air. Careers keeps its own styles and scripts inside its file. `assets/` also holds the logo (colour and white), the favicon and the home-screen icon. `share-home.png` and `share.png` are the pictures shown when a link is shared (site and careers page).
 
-The pages link `site.css` and `site.js` with a `?v=` fingerprint of the file's contents. When either file changes, update the fingerprint in every page that links it (any new value works, such as the date), so browsers fetch the new file instead of reusing an old copy with the new page.
+The air on the home page is drawn live in code (`assets/flow.js`): streamlines of the flow round a wing section, with green pulses that show the air over the top arriving first. The careers page uses the same idea round a different wing. Visitors can pause it, and it stays still for anyone whose device asks for reduced motion.
+
+The pages link `site.css`, `site.js` and `flow.js` with a `?v=` fingerprint of the file's contents. When any of them changes, update its fingerprint in every page that links it (any new value works, such as the date), so browsers fetch the new file instead of reusing an old copy with the new page.
 
 ## Changing the words or the contact details
 

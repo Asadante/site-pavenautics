@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=cbcc7779">
+<link rel="stylesheet" href="assets/site.css?v=b09b95d0">
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-in')},1600)</script>
 </head>
 <body>
@@ -52,8 +52,18 @@
 </header>
 
 <main id="main">
+  <!-- hero: air over a wing, drawn live behind the text (assets/flow.js). The careers page
+       uses the same flow round a different wing. -->
   <section class="hero" id="top" data-enter aria-labelledby="hero-h">
-    <div class="wrap">
+    <div class="hero__view">
+      <canvas id="flow" aria-hidden="true"></canvas>
+      <button class="stage__ctrl" id="flow-toggle" type="button" aria-pressed="false" aria-label="Pause the animation">
+        <svg class="pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="2.6" height="10" rx="1" fill="currentColor"/><rect x="8.4" y="2" width="2.6" height="10" rx="1" fill="currentColor"/></svg>
+        <svg class="play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.2v9.6a.6.6 0 0 0 .9.5l7.4-4.8a.6.6 0 0 0 0-1L4.9 1.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
+        <span class="stage__ctrl-label">Pause</span>
+      </button>
+    </div>
+    <div class="wrap hero__text">
       <h1 id="hero-h" class="rise" style="--d:0"><span>Aviation engineering,</span> <span>made in <em>Pakistan</em></span></h1>
       <div class="hero__side">
         <p class="rise" style="--d:1">Pavenautics provides indigenous solutions for precision aviation manufacturing at a nationally unmatched scale through its state of the art facility, industry specialists, and leading engineers.</p>
@@ -98,5 +108,6 @@
 </footer>
 
 <script src="assets/site.js?v=a900b95d" defer></script>
+<script src="assets/flow.js?v=7911f534" defer></script>
 </body>
 </html>

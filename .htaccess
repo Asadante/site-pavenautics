@@ -1,0 +1,9 @@
+# For an Apache or LiteSpeed web server (cPanel shared hosting, such as Nayatel's).
+# GitHub Pages ignores this file.
+
+# Show our own page for missing addresses
+ErrorDocument 404 /404.html
+
+# Open index.html for folder addresses like /careers/, and never list a folder's files
+DirectoryIndex index.html
+Options -Indexes
