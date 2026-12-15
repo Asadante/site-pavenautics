@@ -59,6 +59,18 @@ p{text-wrap:pretty}
 .btn--light:hover{background:#fff;box-shadow:0 14px 30px -14px rgba(0,0,0,.55)}
 .btn[aria-busy="true"]{opacity:.7;pointer-events:none}
 
+/* ---------- the pointer, on screens with a mouse: a paper plane after the arrowhead in the
+   logo, green and navy; all green over anything that can be clicked. Firefox gets the plain
+   image, as its image-set() cursors have come out at the wrong size ---------- */
+@media (hover:hover) and (pointer:fine){
+  html{cursor:url(cursor.png) 3 3,auto;cursor:-webkit-image-set(url(cursor.png) 1x,url(cursor@2x.png) 2x) 3 3,auto;cursor:image-set(url(cursor.png) 1x,url(cursor@2x.png) 2x) 3 3,auto}
+  a,button,.btn,.nav__toggle,[role=button]{cursor:url(cursor-link.png) 3 3,pointer;cursor:-webkit-image-set(url(cursor-link.png) 1x,url(cursor-link@2x.png) 2x) 3 3,pointer;cursor:image-set(url(cursor-link.png) 1x,url(cursor-link@2x.png) 2x) 3 3,pointer}
+  @supports (-moz-appearance:none){
+    html{cursor:url(cursor.png) 3 3,auto}
+    a,button,.btn,.nav__toggle,[role=button]{cursor:url(cursor-link.png) 3 3,pointer}
+  }
+}
+
 /* ---------- top bar ---------- */
 .nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav-h);background:#fff;border-bottom:1px solid transparent;transition:border-color .3s}
 .nav.is-scrolled,.nav.menu-open{border-bottom-color:var(--line)}
@@ -85,12 +97,21 @@ p{text-wrap:pretty}
 .logo{display:inline-flex;align-items:center;min-height:44px}
 .logo img{height:64px;width:auto}
 @media (max-width:640px){.logo img{height:44px}}
-/* Home: the logo starts larger, so the top of the page is not empty above the headline, and
-   eases to its usual size as the page scrolls (assets/site.js sets --shrink from 0 to 1) */
-.home{--logo-top:112px;--logo-end:64px;--nav-top:148px}
-@media (max-width:640px){.home{--logo-top:54px;--logo-end:44px;--nav-top:80px}}
+/* Home: the logo starts larger and lower, in the middle of the room above the headline, and
+   eases up into the bar at its usual size as the page scrolls; on smaller screens the menu
+   button stays level with it. assets/site.js sets --shrink (0 to 1 over the first stretch of
+   scroll) and --logo-drop (from where the headline is); the logo fades in once in place */
+.home{--logo-top:134px;--logo-end:64px;--nav-top:148px}
+@media (min-width:641px) and (max-width:1023px){.home{--nav-top:172px}}   /* tablets: a little more room over the headline */
+@media (max-width:640px){.home{--logo-top:65px;--logo-end:44px;--nav-top:80px}}
 .home .nav{height:calc(var(--nav-top) - (var(--nav-top) - var(--nav-h)) * var(--shrink,0))}
-.home .logo img{height:calc(var(--logo-top) - (var(--logo-top) - var(--logo-end)) * var(--shrink,0))}
+.home .nav .logo,.home .nav__toggle{transform:translateY(calc(var(--logo-drop,0px) * (1 - var(--shrink,0))))}
+.home .nav .logo img{height:calc(var(--logo-top) - (var(--logo-top) - var(--logo-end)) * var(--shrink,0))}
+/* the open menu starts under the bar but keeps clear of the lowered logo, which stays on top */
+.home .nav .logo,.home .nav__toggle{position:relative;z-index:2}
+.home .nav__menu{height:calc(100svh - (var(--nav-top) - (var(--nav-top) - var(--nav-h)) * var(--shrink,0)));padding-top:calc(4px + var(--logo-drop,0px) * (1 - var(--shrink,0)))}
+.js .home .nav .logo{opacity:0;transition:opacity .9s var(--ease)}
+.js.is-in .home .nav .logo{opacity:1}
 .home .hero{padding-top:var(--nav-top)}
 
 /* ---------- a heading with its lede beside it on wide screens ---------- */

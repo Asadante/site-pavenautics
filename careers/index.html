@@ -73,6 +73,16 @@ p{text-wrap:pretty}
 .btn--sm{min-height:44px;padding:0 18px 0 20px;font-size:15px}
 .btn--light{--b:#fff;color:var(--navy-800)}
 .btn--light:hover{background:#fff;box-shadow:0 14px 30px -14px rgba(0,0,0,.55)}
+/* the pointer, on screens with a mouse: the paper plane from the logo's arrowhead, as on the
+   other pages (assets/site.css) */
+@media (hover:hover) and (pointer:fine){
+  html{cursor:url(../assets/cursor.png) 3 3,auto;cursor:-webkit-image-set(url(../assets/cursor.png) 1x,url(../assets/cursor@2x.png) 2x) 3 3,auto;cursor:image-set(url(../assets/cursor.png) 1x,url(../assets/cursor@2x.png) 2x) 3 3,auto}
+  a,button,.btn,.nav__toggle,[role=button]{cursor:url(../assets/cursor-link.png) 3 3,pointer;cursor:-webkit-image-set(url(../assets/cursor-link.png) 1x,url(../assets/cursor-link@2x.png) 2x) 3 3,pointer;cursor:image-set(url(../assets/cursor-link.png) 1x,url(../assets/cursor-link@2x.png) 2x) 3 3,pointer}
+  @supports (-moz-appearance:none){
+    html{cursor:url(../assets/cursor.png) 3 3,auto}
+    a,button,.btn,.nav__toggle,[role=button]{cursor:url(../assets/cursor-link.png) 3 3,pointer}
+  }
+}
 /* ---------- nav ---------- */
 .nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav-h);background:rgba(255,255,255,.96);border-bottom:1px solid transparent;transition:border-color .3s}
 .nav.is-scrolled{border-bottom-color:var(--line)}
