@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pavenautics: aircraft parts made in Pakistan</title>
-<meta name="description" content="Pavenautics machines and inspects flight-critical aircraft parts to customer drawings, in the largest facility of its kind in Pakistan.">
+<title>Pavenautics: aviation engineering, made in Pakistan</title>
+<meta name="description" content="Pavenautics provides indigenous solutions for precision aviation manufacturing at a nationally unmatched scale through its state of the art facility, industry specialists, and leading engineers.">
 <meta name="site-kind" content="tech">
 <meta name="page-type" content="product">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://pavenautics.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pavenautics">
-<meta property="og:title" content="Pavenautics: aircraft parts made in Pakistan">
-<meta property="og:description" content="Pavenautics machines and inspects flight-critical aircraft parts to customer drawings, in the largest facility of its kind in Pakistan.">
+<meta property="og:title" content="Pavenautics: aviation engineering, made in Pakistan">
+<meta property="og:description" content="Pavenautics provides indigenous solutions for precision aviation manufacturing at a nationally unmatched scale through its state of the art facility, industry specialists, and leading engineers.">
 <meta property="og:url" content="https://pavenautics.com/">
 <meta property="og:image" content="https://pavenautics.com/share-home.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,7 +37,6 @@
         <a href="careers/">Careers</a>
         <a href="contact/">Contact</a>
       </nav>
-      <a class="btn btn--sm nav__cta" href="contact/#quote">Request a quote<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu"><span class="vh">Menu</span></button>
     </div>
   </div>
@@ -48,157 +47,51 @@
         <a href="careers/">Careers</a>
         <a href="contact/">Contact</a>
       </nav>
-      <a class="btn" href="contact/#quote">Request a quote<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div>
 </header>
 
 <main id="main">
-  <!-- hero: a wing rib drawn the way it would be on a drawing, then checked dimension by dimension -->
-  <section class="hero" id="top" data-enter aria-labelledby="hero-h">
-    <div class="wrap hero__head">
-      <h1 id="hero-h" class="rise" style="--d:0">Aircraft parts, made in <em>Pakistan</em></h1>
-      <div class="hero__side">
-        <p class="rise" style="--d:1">Pavenautics machines and inspects flight-critical parts to your drawings, in the largest facility of its kind in the country.</p>
+  <!-- hero: an airframe drawn live in 3D. It builds nose to tail, an inspection plane
+       sweeps along it reading out stations, and it turns toward the pointer (assets/airframe.js) -->
+  <section class="hero air" id="top" data-enter aria-labelledby="hero-h">
+    <div class="air__view"><canvas id="airframe" aria-hidden="true"></canvas></div>
+    <div class="wrap air__title">
+      <h1 id="hero-h" class="rise" style="--d:0" data-air-avoid><span>Aviation engineering,</span> <span>made in <em>Pakistan</em></span></h1>
+    </div>
+    <div class="wrap air__body">
+      <div class="air__side" data-air-avoid>
+        <p class="rise" style="--d:1">Pavenautics provides indigenous solutions for precision aviation manufacturing at a nationally unmatched scale through its state of the art facility, industry specialists, and leading engineers.</p>
         <div class="hero__actions rise" style="--d:2">
-          <a class="btn" href="contact/#quote">Request a quote<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="btn btn--line" href="#work">See what we make</a>
+          <a class="btn" href="contact/">Contact us<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn--line" href="careers/">See open roles</a>
         </div>
       </div>
     </div>
-    <div class="wrap stage">
-<svg class="drawing" data-draw="load" viewBox="40 112 1156 326" fill="none" role="img" aria-labelledby="rib-t">
-<title id="rib-t">Engineering drawing of an aircraft wing rib with its dimensions</title>
-<path class="d edge" pathLength="1" d="M150 262 L149.9 260 L150.1 258.1 L150.5 256.1 L151.2 254.2 L152.1 252.2 L153.3 250.2 L154.7 248.2 L156.4 246.3 L158.3 244.3 L160.5 242.3 L162.9 240.3 L165.6 238.3 L168.5 236.4 L171.6 234.4 L175 232.5 L178.6 230.5 L182.5 228.6 L186.6 226.7 L190.9 224.8 L195.5 222.9 L200.3 221 L205.3 219.2 L210.6 217.4 L216.1 215.6 L221.8 213.8 L227.7 212.1 L233.8 210.4 L240.2 208.8 L246.7 207.1 L253.5 205.6 L260.4 204 L267.6 202.5 L274.9 201.1 L282.5 199.7 L290.2 198.4 L298.1 197.1 L306.2 195.8 L314.5 194.6 L322.9 193.5 L331.6 192.5 L340.3 191.5 L349.2 190.5 L358.3 189.6 L367.5 188.8 L376.9 188.1 L386.4 187.4 L396 186.8 L405.8 186.2 L415.7 185.8 L425.7 185.4 L435.8 185 L446 184.8 L456.3 184.6 L466.7 184.4 L477.2 184.4 L487.8 184.4 L498.4 184.5 L509.2 184.7 L520 184.9 L530.8 185.2 L541.7 185.6 L552.6 186 L563.5 186.5 L574.4 187 L585.4 187.6 L596.4 188.2 L607.4 188.9 L618.5 189.6 L629.5 190.3 L640.6 191.1 L651.6 192 L662.7 192.9 L673.7 193.8 L684.7 194.8 L695.7 195.7 L706.6 196.8 L717.6 197.8 L728.4 198.9 L739.3 200.1 L750.1 201.2 L760.8 202.4 L771.4 203.6 L782 204.8 L792.5 206.1 L803 207.3 L813.3 208.6 L823.6 209.9 L833.8 211.3 L843.8 212.6 L853.8 213.9 L863.7 215.3 L873.4 216.7 L883 218.1 L892.5 219.4 L901.9 220.8 L911.1 222.2 L920.2 223.6 L929.1 225 L937.9 226.4 L946.6 227.8 L955.1 229.1 L963.4 230.5 L971.6 231.9 L979.6 233.2 L987.4 234.6 L995.1 235.9 L1002.6 237.2 L1009.9 238.5 L1017 239.8 L1023.9 241 L1030.6 242.3 L1037.1 243.5 L1043.5 244.6 L1049.6 245.8 L1055.5 246.9 L1061.2 248 L1066.7 249.1 L1072 250.1 L1077 251.1 L1081.9 252.1 L1086.5 253 L1090.9 253.9 L1095.1 254.7 L1099 255.5 L1102.8 256.3 L1106.2 257 L1109.5 257.7 L1112.5 258.3 L1115.3 258.9 L1117.8 259.4 L1120.1 259.9 L1122.2 260.3 L1124 260.7 L1125.6 261.1 L1126.9 261.3 L1128 261.6 L1128.9 261.8 L1129.5 261.9 L1129.9 262 L1130 262 L1129.9 262 L1129.5 262 L1128.9 262.1 L1128 262.2 L1126.9 262.2 L1125.5 262.3 L1123.9 262.5 L1122.1 262.6 L1119.9 262.8 L1117.6 263 L1115 263.2 L1112.2 263.4 L1109.1 263.6 L1105.8 263.9 L1102.3 264.1 L1098.5 264.4 L1094.5 264.7 L1090.2 265 L1085.8 265.4 L1081.1 265.7 L1076.1 266.1 L1071 266.5 L1065.6 266.9 L1060.1 267.3 L1054.3 267.7 L1048.3 268.1 L1042.1 268.6 L1035.7 269 L1029.1 269.5 L1022.3 270 L1015.3 270.5 L1008.1 271 L1000.8 271.5 L993.2 272.1 L985.5 272.6 L977.6 273.2 L969.6 273.7 L961.3 274.3 L953 274.9 L944.4 275.5 L935.7 276.1 L926.9 276.7 L917.9 277.3 L908.8 277.9 L899.5 278.6 L890.1 279.2 L880.6 279.8 L871 280.5 L861.3 281.1 L851.4 281.8 L841.5 282.5 L831.4 283.1 L821.3 283.8 L811 284.4 L800.7 285.1 L790.3 285.8 L779.8 286.5 L769.3 287.1 L758.7 287.8 L748 288.4 L737.3 289.1 L726.5 289.8 L715.7 290.4 L704.9 291.1 L694 291.7 L683.1 292.3 L672.2 293 L661.3 293.6 L650.4 294.2 L639.4 294.7 L628.5 295.3 L617.6 295.9 L606.6 296.4 L595.7 296.9 L584.9 297.4 L574 297.9 L563.2 298.4 L552.4 298.8 L541.7 299.2 L531.1 299.6 L520.6 300 L510.1 300.4 L499.7 300.8 L489.4 301.1 L479.1 301.5 L468.9 301.8 L458.8 302.1 L448.8 302.3 L438.9 302.6 L429.1 302.8 L419.4 303 L409.8 303.2 L400.3 303.3 L390.9 303.4 L381.7 303.5 L372.6 303.5 L363.6 303.5 L354.7 303.5 L346 303.4 L337.4 303.3 L329 303.2 L320.7 303 L312.6 302.8 L304.6 302.5 L296.8 302.2 L289.2 301.8 L281.7 301.4 L274.4 301 L267.3 300.5 L260.3 300 L253.6 299.4 L247 298.8 L240.6 298.1 L234.4 297.4 L228.4 296.6 L222.7 295.8 L217.1 294.9 L211.7 294 L206.5 293 L201.6 292 L196.8 290.9 L192.3 289.8 L188 288.7 L183.9 287.5 L180 286.2 L176.4 284.9 L172.9 283.6 L169.8 282.2 L166.8 280.8 L164.1 279.3 L161.6 277.8 L159.3 276.2 L157.3 274.6 L155.6 272.9 L154 271.2 L152.7 269.4 L151.7 267.7 L150.9 265.8 L150.3 263.9 L150 262Z"/>
-<path class="d thin" pathLength="1" d="M204.1 231.4 L209 229.6 L214.1 227.8 L219.4 226.1 L224.9 224.4 L230.7 222.7 L236.7 221 L242.9 219.4 L249.3 217.8 L255.9 216.3 L262.7 214.8 L269.8 213.3 L277 211.9 L284.4 210.5 L292.1 209.2 L299.9 207.9 L307.8 206.7 L316 205.5 L324.3 204.4 L332.9 203.4 L341.5 202.4 L350.4 201.5 L359.3 200.6 L368.5 199.8 L377.7 199 L387.2 198.4 L396.7 197.8 L406.4 197.2 L416.2 196.8 L426.1 196.3 L436.1 196 L446.2 195.8 L456.5 195.6 L466.8 195.4 L477.2 195.4 L487.7 195.4 L498.3 195.5 L509 195.7 L519.7 195.9 L530.5 196.2 L541.3 196.5 L552.1 197 L563 197.4 L573.9 198 L584.8 198.6 L595.8 199.2 L606.7 199.8 L617.7 200.6 L628.7 201.3 L639.8 202.1 L650.8 203 L661.8 203.8 L672.8 204.8 L683.7 205.7 L694.7 206.7 L705.6 207.7 L716.5 208.8 L727.3 209.9 L738.1 211 L748.9 212.1 L759.6 213.3 L770.2 214.5 L780.7 215.7 L791.2 217 L801.6 218.3 L812 219.5 L822.2 220.8 L832.3 222.2 L842.4 223.5 L852.3 224.8 L862.1 226.2 L871.8 227.6 L881.4 228.9 L890.9 230.3 L900.2 231.7 L909.5 233.1 L918.5 234.5 L927.4 235.9 L936.2 237.2 L944.9 238.6 L953.3 240 L961.6 241.4 L969.8 242.7 L977.8 244.1 L985.6 245.4 L993.2 246.7 L1000.7 248 L1007.9 249.3 L1015 250.6 L1021.9 251.9 L1028.6 253.1 L1028.3 258.6 L1021.5 259 L1014.5 259.5 L1007.4 260.1 L1000 260.6 L992.5 261.1 L984.8 261.7 L976.9 262.2 L968.8 262.8 L960.6 263.3 L952.2 263.9 L943.7 264.5 L935 265.1 L926.1 265.7 L917.1 266.3 L908 267 L898.8 267.6 L889.4 268.2 L879.9 268.9 L870.3 269.5 L860.5 270.2 L850.7 270.8 L840.7 271.5 L830.7 272.1 L820.5 272.8 L810.3 273.5 L800 274.1 L789.6 274.8 L779.1 275.5 L768.6 276.1 L758 276.8 L747.3 277.5 L736.6 278.1 L725.9 278.8 L715.1 279.4 L704.2 280.1 L693.4 280.7 L682.5 281.3 L671.6 282 L660.7 282.6 L649.8 283.2 L638.8 283.8 L627.9 284.3 L617 284.9 L606.1 285.4 L595.2 286 L584.4 286.5 L573.5 286.9 L562.8 287.4 L552 287.8 L541.3 288.3 L530.7 288.7 L520.2 289 L509.7 289.4 L499.3 289.8 L489 290.1 L478.8 290.5 L468.6 290.8 L458.5 291.1 L448.6 291.3 L438.7 291.6 L428.9 291.8 L419.2 292 L409.6 292.2 L400.2 292.3 L390.8 292.4 L381.6 292.5 L372.5 292.5 L363.6 292.5 L354.8 292.5 L346.1 292.4 L337.6 292.3 L329.2 292.2 L321 292 L312.9 291.8 L305 291.5 L297.3 291.2 L289.7 290.9 L282.3 290.5 L275.1 290 L268.1 289.5 L261.2 289 L254.6 288.4 L248.1 287.8 L241.8 287.1 L235.8 286.4 L229.9 285.7 L224.3 284.9 L218.8 284 L213.6 283.2 L208.6 282.2 L203.7 281.2Z"/>
-<path class="f cl" d="M120 262H1160"/>
-<path class="f cl" d="M297 163.3V336.2"/>
-<path class="d thin" pathLength="1" d="M290 199.3V217.3H304V199.3M290 300.2V282.2H304V300.2"/>
-<path class="f cl" d="M796.8 172.6V319.4"/>
-<path class="d thin" pathLength="1" d="M789.8 208.6V226.6H803.8V208.6M789.8 283.4V265.4H803.8V283.4"/>
-<circle class="d edge" pathLength="1" cx="414.6" cy="244.4" r="35.2"/>
-<circle class="d thin" pathLength="1" cx="414.6" cy="244.4" r="44.2"/>
-<path class="f cl" d="M358.4 244.4H470.8M414.6 188.3V300.6"/>
-<circle class="d edge" pathLength="1" cx="551.8" cy="242.4" r="33.9"/>
-<circle class="d thin" pathLength="1" cx="551.8" cy="242.4" r="42.9"/>
-<path class="f cl" d="M496.9 242.4H606.7M551.8 187.5V297.3"/>
-<circle class="d edge" pathLength="1" cx="679.2" cy="243.4" r="29.5"/>
-<circle class="d thin" pathLength="1" cx="679.2" cy="243.4" r="38.5"/>
-<path class="f cl" d="M628.7 243.4H729.7M679.2 192.9V293.9"/>
-<circle class="d edge" pathLength="1" cx="914.4" cy="250.1" r="14.8"/>
-<circle class="d thin" pathLength="1" cx="914.4" cy="250.1" r="23.8"/>
-<path class="f cl" d="M878.6 250.1H950.2M914.4 214.3V285.9"/>
-<path class="d thin" pathLength="1" d="M203.8 219v7a5 5 0 0 0 10 0v-7M203.8 292.4v-7a5 5 0 0 1 10 0v7"/>
-<path class="d thin" pathLength="1" d="M360.6 190v7a5 5 0 0 0 10 0v-7M360.6 302.5v-7a5 5 0 0 1 10 0v7"/>
-<path class="d thin" pathLength="1" d="M483.1 185.4v7a5 5 0 0 0 10 0v-7M483.1 300.2v-7a5 5 0 0 1 10 0v7"/>
-<path class="d thin" pathLength="1" d="M610.5 190.4v7a5 5 0 0 0 10 0v-7M610.5 295v-7a5 5 0 0 1 10 0v7"/>
-<path class="d thin" pathLength="1" d="M733 200.9v7a5 5 0 0 0 10 0v-7M733 288.1v-7a5 5 0 0 1 10 0v7"/>
-<path class="d thin" pathLength="1" d="M850.6 215.2v7a5 5 0 0 0 10 0v-7M850.6 280.5v-7a5 5 0 0 1 10 0v7"/>
-<path class="d thin" pathLength="1" d="M968.2 233.2v7a5 5 0 0 0 10 0v-7M968.2 272.5v-7a5 5 0 0 1 10 0v7"/>
-<g class="dim" data-i="0"><path class="d thin" pathLength="1" d="M150 272V404.5M1130 272V404.5"/><path class="d dl" pathLength="1" d="M150 395.5H1130"/><path class="ah" d="M150 395.5L158.6 393L158.6 398Z"/><path class="ah" d="M1130 395.5L1121.4 398L1121.4 393Z"/><text class="t" x="640" y="387.5" text-anchor="middle">980</text></g>
-<g class="dim" data-i="1"><path class="d thin" pathLength="1" d="M297 157.3V113.4M796.8 166.6V113.4"/><path class="d dl" pathLength="1" d="M297 122.4H796.8"/><path class="ah" d="M297 122.4L305.6 119.9L305.6 124.9Z"/><path class="ah" d="M796.8 122.4L788.2 124.9L788.2 119.9Z"/><text class="t" x="546.9" y="114.4" text-anchor="middle">500</text></g>
-<g class="dim" data-i="2"><path class="d thin" pathLength="1" d="M150 250V113.4M297 157.3V113.4"/><path class="d dl" pathLength="1" d="M150 122.4H297"/><path class="ah" d="M150 122.4L158.6 119.9L158.6 124.9Z"/><path class="ah" d="M297 122.4L288.4 124.9L288.4 119.9Z"/><text class="t" x="223.5" y="114.4" text-anchor="middle">147</text></g>
-<g class="dim" data-i="3"><path class="d dl" pathLength="1" d="M481.8 166.4L531.9 215M481.8 166.4H411.8"/><path class="ah" d="M531.9 215L523.9 210.8L527.4 207.2Z"/><text class="t" x="405.8" y="170.4" text-anchor="end">Ø68</text></g>
-<g class="dim" data-i="4"><path class="d dl" pathLength="1" d="M972.4 333.5L923.6 261.7M972.4 333.5H1044.4"/><path class="ah" d="M923.6 261.7L930.5 267.5L926.4 270.3Z"/><text class="t" x="1050.4" y="337.5" text-anchor="start">Ø30</text></g>
-<g class="dim" data-i="5"><path class="d dl" pathLength="1" d="M120 262H86"/><rect class="d dl" pathLength="1" x="58" y="249" width="28" height="26"/><text class="t" x="72" y="267" text-anchor="middle">A</text></g>
-</svg>
-
-    </div>
-  </section>
-
-  <!-- what we make: four lines of work beside a machined fitting -->
-  <section class="section" id="work" aria-labelledby="work-h">
-    <div class="wrap">
-      <div class="head">
-        <h2 class="h2" id="work-h">Flight-critical parts, built to print</h2>
-        <p class="lede">Send us a drawing and a quantity. We plan the job, make the part, check it against every dimension and ship it when we said we would.</p>
-      </div>
-      <div class="make">
-        <ul class="rows">
-          <li><h3>Precision machining</h3><p>Metal parts cut to the tolerances on your drawing.</p></li>
-          <li><h3>Manufacturing engineering</h3><p>Engineers turn your drawing into a route, fixtures and machine programs.</p></li>
-          <li><h3>Inspection</h3><p>Every dimension is measured, and an inspector signs each part off.</p></li>
-          <li><h3>Planning and delivery</h3><p>Planners schedule your order and see it through to the delivery date.</p></li>
-        </ul>
-        <figure class="make__fig">
-<svg class="drawing" viewBox="0 40 720 560" fill="none" role="img" aria-labelledby="lug-t">
-<title id="lug-t">Engineering drawing of a machined lug fitting in two views with its dimensions</title>
-<path class="d edge" pathLength="1" d="M70 470H140A18 18 0 0 0 158 452L176.2 185A74 74 0 1 1 323.8 185L342 452A18 18 0 0 0 360 470H430V510H70Z"/>
-<circle class="d edge" pathLength="1" cx="250" cy="190" r="32"/>
-<path class="f cl" d="M164 190H336M250 104V276"/>
-<path class="f cl" d="M250 276V536"/>
-<path class="f hid" d="M103 470V510M121 470V510"/>
-<path class="f cl" d="M112 456V524"/>
-<path class="f hid" d="M379 470V510M397 470V510"/>
-<path class="f cl" d="M388 456V524"/>
-<path class="d edge" pathLength="1" d="M560 470H670V510H560Z"/>
-<path class="d edge" pathLength="1" d="M593 470V116H637V470"/>
-<path class="f hid" d="M593 158H637M593 222H637"/>
-<path class="f cl" d="M571 190H659M615 98V536"/>
-<path class="f cl faint" d="M338 190H563"/>
-<g class="dim ok" data-i="0"><path class="d thin" pathLength="1" d="M70 516V583M430 516V583"/><path class="d dl" pathLength="1" d="M70 574H430"/><path class="ah" d="M70 574L78.6 571.5L78.6 576.5Z"/><path class="ah" d="M430 574L421.4 576.5L421.4 571.5Z"/><text class="t" x="250" y="566" text-anchor="middle">120</text></g>
-<g class="dim ok" data-i="1"><path class="d thin" pathLength="1" d="M160 190H27M64 510H27"/><path class="d dl" pathLength="1" d="M36 190V510"/><path class="ah" d="M36 190L38.5 198.6L33.5 198.6Z"/><path class="ah" d="M36 510L33.5 501.4L38.5 501.4Z"/><text class="t" x="26" y="354" text-anchor="end">107</text></g>
-<g class="dim ok" data-i="2"><path class="d dl" pathLength="1" d="M370 70L273.4 168.2M370 70H440"/><path class="ah" d="M273.4 168.2L277.7 160.3L281.3 163.8Z"/><text class="t" x="446" y="74" text-anchor="start">Ø21 H7</text></g>
-<g class="dim ok" data-i="3"><path class="d thin" pathLength="1" d="M593 110V61M637 110V61"/><path class="d dl" pathLength="1" d="M593 70H637"/><path class="ah" d="M593 70L601.6 67.5L601.6 72.5Z"/><path class="ah" d="M637 70L628.4 72.5L628.4 67.5Z"/><text class="t" x="615" y="62" text-anchor="middle">15</text></g>
-<g class="dim ok" data-i="4"><path class="d thin" pathLength="1" d="M560 516V583M670 516V583"/><path class="d dl" pathLength="1" d="M560 574H670"/><path class="ah" d="M560 574L568.6 571.5L568.6 576.5Z"/><path class="ah" d="M670 574L661.4 576.5L661.4 571.5Z"/><text class="t" x="615" y="566" text-anchor="middle">37</text></g>
-<g class="dim ok" data-i="5"><path class="d dl" pathLength="1" d="M130 70L190.7 145.7M130 70H80"/><path class="ah" d="M190.7 145.7L183.4 140.5L187.2 137.4Z"/><text class="t" x="74" y="74" text-anchor="end">R25</text></g>
-</svg>
-
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- careers: on the grey ground, with the careers page's lift lines -->
-  <section class="section section--grey band" id="careers" aria-labelledby="careers-h">
-    <svg class="band__art" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true" fill="none">
-      <defs><linearGradient id="bandfade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#38498b" stop-opacity="0"/><stop offset=".45" stop-color="#38498b" stop-opacity=".16"/><stop offset="1" stop-color="#38498b" stop-opacity=".26"/></linearGradient>
-      <linearGradient id="bandgreen" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#007e4b" stop-opacity="0"/><stop offset=".6" stop-color="#007e4b" stop-opacity=".5"/><stop offset="1" stop-color="#007e4b" stop-opacity=".9"/></linearGradient></defs>
-      <g stroke="url(#bandfade)" stroke-width="1">
-        <path d="M0 392C420 380 820 330 1440 170" vector-effect="non-scaling-stroke"/>
-        <path d="M0 400C430 392 840 352 1440 205" vector-effect="non-scaling-stroke"/>
-        <path d="M0 408C440 404 860 374 1440 240" vector-effect="non-scaling-stroke"/>
-        <path d="M0 416C450 416 880 396 1440 275" vector-effect="non-scaling-stroke"/>
-        <path d="M0 424C460 428 900 418 1440 310" vector-effect="non-scaling-stroke"/>
-        <path d="M0 432C470 440 920 440 1440 345" vector-effect="non-scaling-stroke"/>
-      </g>
-      <path d="M0 384C410 368 800 308 1440 135" stroke="url(#bandgreen)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
-    </svg>
-    <div class="wrap">
-      <div class="head">
-        <h2 class="h2" id="careers-h">Careers in aviation manufacturing</h2>
-        <p class="lede">Engineers, machinists, planners, inspectors, and the people who keep the business running. Whatever you do best, there's a place for you here.</p>
-      </div>
-      <ul class="band__roles" aria-label="Teams we hire for">
-        <li>Engineering</li><li>Machining</li><li>Inspection</li><li>Production planning</li><li>Purchasing</li><li>Finance</li><li>HR</li><li>IT</li><li>Logistics</li>
-      </ul>
-      <a class="btn" href="careers/">See open roles<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
+    <button class="stage__ctrl" id="air-toggle" type="button" aria-pressed="false" aria-label="Pause the animation">
+        <svg class="pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="2.6" height="10" rx="1" fill="currentColor"/><rect x="8.4" y="2" width="2.6" height="10" rx="1" fill="currentColor"/></svg>
+        <svg class="play" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.2v9.6a.6.6 0 0 0 .9.5l7.4-4.8a.6.6 0 0 0 0-1L4.9 1.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
+        <span class="stage__ctrl-label">Pause</span>
+      </button>
   </section>
 </main>
 
-<footer class="closing" aria-labelledby="close-h">
-  <svg class="closing__art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
-    <defs>
-      <linearGradient id="trail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
-      <linearGradient id="trail2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
-    </defs>
-    <g transform="rotate(-14 1120 760)">
-      <ellipse cx="1120" cy="760" rx="820" ry="300" stroke="#fff" stroke-opacity=".12"/>
-      <ellipse cx="1120" cy="760" rx="600" ry="214" stroke="#fff" stroke-opacity=".16"/>
-      <ellipse cx="1120" cy="760" rx="390" ry="136" stroke="#fff" stroke-opacity=".1" stroke-dasharray="2 8"/>
-      <path d="M300 760A820 300 0 0 1 1120 460" stroke="#4fd197" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="1120" cy="460" r="5" fill="#fff"/>
-      <circle cx="1120" cy="460" r="14" stroke="#fff" stroke-opacity=".35"/>
-    </g>
-    <path d="M760 900C980 700 1180 470 1440 250" stroke="url(#trail)" stroke-width="1.5"/>
-    <path d="M800 900C1015 708 1210 490 1440 292" stroke="url(#trail2)" stroke-width="1"/>
-  </svg>
+<!-- standards band and footer, one navy screen -->
+<footer class="closing std" aria-labelledby="std-h">
   <div class="closing__body">
-    <div class="wrap">
-      <h2 id="close-h">Send us your drawing for a quote</h2>
-      <p>Tell us the part, the quantity and when you need it. We reply by email with a price and a delivery date.</p>
-      <a class="btn btn--light" href="contact/#quote">Request a quote<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div class="wrap std__grid">
+      <div class="std__head">
+        <h2 id="std-h">Compliant with international aviation standards</h2>
+        <p>Our quality system, our inspection and our production follow the standards that aircraft makers require of their suppliers.</p>
+      </div>
+      <ul class="std__list" aria-label="Aviation standards Pavenautics complies with">
+          <li><b>AS9100</b><span>Quality management for aviation, space and defence</span></li>
+          <li><b>ISO 9001</b><span>Quality management systems</span></li>
+          <li><b>AS9102</b><span>First article inspection</span></li>
+          <li><b>AS9103</b><span>Variation management of key characteristics</span></li>
+          <li><b>AS9145</b><span>Product quality planning and part approval</span></li>
+          <li><b>AS9146</b><span>Foreign object damage prevention</span></li>
+      </ul>
     </div>
   </div>
   <div class="foot">
@@ -215,5 +108,6 @@
 </footer>
 
 <script src="assets/site.js" defer></script>
+<script src="assets/airframe.js" defer></script>
 </body>
 </html>

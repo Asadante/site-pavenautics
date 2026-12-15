@@ -6,24 +6,23 @@ The company site for pavenautics.com: plain HTML, CSS and JavaScript with no bui
 
 | Address | File | What it is |
 |---|---|---|
-| `/` | `index.html` | Home: what Pavenautics makes, how to get a quote, careers |
+| `/` | `index.html` | Home: the headline, the moving airframe, and the aviation standards Pavenautics complies with |
 | `/careers/` | `careers/index.html` | The "We're hiring" page (it keeps its own styles and scripts inside the file) |
-| `/contact/` | `contact/index.html` | Email addresses and the quote request form |
+| `/contact/` | `contact/index.html` | Email addresses (general and jobs) |
 | any missing address | `404.html` | "We can't find that page" |
 
-`assets/site.css` and `assets/site.js` are shared by Home, Contact and the 404 page. Careers keeps its own styles and scripts inside its file. `assets/` also holds the logo (colour and white), the favicon and the home-screen icon. `share-home.png` and `share.png` are the pictures shown when a link is shared (site and careers page).
+`assets/site.css` and `assets/site.js` are shared by Home, Contact and the 404 page. `assets/airframe.js` draws the home page's airframe. Careers keeps its own styles and scripts inside its file. `assets/` also holds the logo (colour and white), the favicon and the home-screen icon. `share-home.png` and `share.png` are the pictures shown when a link is shared (site and careers page).
 
-The wing rib and the lug fitting on the home page are drawn in code as SVG, so they stay sharp at every size and need no image files.
+The airframe on the home page is drawn live in code (`assets/airframe.js`), so it needs no image or 3D files. It builds itself nose to tail, a green inspection plane sweeps along it, and it turns gently toward the mouse. Visitors can pause it, and it stays still for anyone whose device asks for reduced motion.
 
 ## Changing the words or the contact details
 
 Open the page's `index.html` and edit the text between the tags. The things most likely to change:
 
-- **Email address**: `contact/index.html`, the `info@pavenautics.com` lines and the form's `data-to="info@pavenautics.com"` (that is where quote requests go).
+- **Email address**: `contact/index.html`, the `info@pavenautics.com` lines.
+- **Standards on the home page**: `index.html`, the list under "Compliant with international aviation standards". List only standards Pavenautics actually meets.
 - **Address and phone**: `contact/index.html` has a commented-out block, ready to fill in, just under the email lines.
 - **Careers portal**: if you get one, set `PORTAL_URL` near the bottom of `careers/index.html`. Until then "See open roles" goes to the Contact page.
-
-The quote form does not need a server: it checks what was typed and opens the visitor's email app with the request written out, ready for them to attach drawings and send.
 
 ## Hosting
 
