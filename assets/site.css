@@ -60,7 +60,7 @@ p{text-wrap:pretty}
 .btn[aria-busy="true"]{opacity:.7;pointer-events:none}
 
 /* ---------- top bar ---------- */
-.nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav-h);background:rgba(255,255,255,.96);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav-h);background:#fff;border-bottom:1px solid transparent;transition:border-color .3s}
 .nav.is-scrolled,.nav.menu-open{border-bottom-color:var(--line)}
 .nav__bar{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .nav__right{display:flex;align-items:center}
@@ -100,41 +100,18 @@ p{text-wrap:pretty}
 main{flex:1 0 auto;display:flex;flex-direction:column}
 main > section{flex:1 0 auto}
 
-/* ---------- home hero: the headline, the paragraph, and the airframe drawn live (assets/airframe.js) ---------- */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;padding-top:var(--nav-h);overflow:hidden}
-.air__title,.air__body{position:relative;z-index:1}
-.air__title{padding-top:clamp(20px,4.2vh,48px)}
-.air h1{font-size:clamp(40px,7.4vw,96px);line-height:.96;letter-spacing:-.04em;text-wrap:balance}
-.air h1 em{font-style:normal;color:var(--green)}
-.air__body{padding-top:clamp(18px,3vh,28px)}
-.air__side p{color:var(--muted);font-size:18px;line-height:1.55;max-width:40ch}
+/* ---------- home hero: the headline and the paragraph (the moving hero is being chosen) ---------- */
+.hero{position:relative;padding:calc(var(--nav-h) + clamp(24px,6vh,72px)) 0 clamp(64px,12vh,128px)}
+.hero h1{font-size:clamp(40px,7.4vw,96px);line-height:.96;letter-spacing:-.04em;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero__side{margin-top:clamp(24px,4.5vh,44px)}
+.hero__side p{color:var(--muted);font-size:clamp(17px,1.4vw,20px);line-height:1.55;max-width:44ch}
 .hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:28px}
-/* narrow screens: the airframe has its own block under the text */
-.air__view{order:3;position:relative;flex:1 0 300px}
-.air__view canvas{position:absolute;inset:0;width:100%;height:100%}
-.stage__ctrl{position:absolute;right:var(--gutter);bottom:clamp(20px,4vh,36px);z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 14px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.92);color:var(--navy);font:500 13px var(--font);cursor:pointer;transition:border-color .2s,background-color .2s}
-.stage__ctrl:hover{border-color:var(--navy);background:#fff}
-.stage__ctrl svg{width:14px;height:14px}
-.stage__ctrl .play{display:none}
-.stage__ctrl[aria-pressed="true"] .play{display:block}
-.stage__ctrl[aria-pressed="true"] .pause{display:none}
-@media (min-width:1024px){
-  /* wide screens: the headline on two set lines, the paragraph in the left third,
-     and the airframe under the whole hero, kept clear of both by the script */
-  .air h1 span{display:block}
-  .air__view{position:absolute;inset:0;z-index:0}
-  .air__body{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding-top:clamp(36px,6vh,64px)}
-  .air__side{grid-column:1 / span 5}
-  .air__side p{max-width:none}
-}
-@media (min-width:1280px){.air__side{grid-column:1 / span 4}}
+@media (min-width:1024px){.hero h1 span{display:block}}
 @media (max-width:640px){
-  .air__side p{font-size:17px}
   .hero__actions{flex-direction:column;align-items:stretch}
   .hero__actions .btn{width:100%}
-  .air__view{flex-basis:280px}
 }
-.air-measure [data-enter] .rise{transform:none!important;transition:none!important}
 /* hero entrance, once on load */
 .js [data-enter] .rise{opacity:0;transform:translateY(22px)}
 .js.is-in [data-enter] .rise{opacity:1;transform:none;transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
@@ -167,24 +144,23 @@ main > section{flex:1 0 auto}
 .closing{position:relative;display:flex;flex-direction:column;background:var(--navy);color:#fff;overflow:hidden}
 .closing__body{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(72px,12vh,128px) 0 clamp(56px,9vh,96px)}
 .closing :focus-visible{outline-color:#fff}
-.std{min-height:100svh}
-.std__grid{display:grid;gap:clamp(36px,6vh,56px)}
-.std h2{color:#fff;font-size:clamp(40px,4.2vw,60px);line-height:1.02;letter-spacing:-.04em;max-width:18ch}
-.std__head p{margin-top:22px;color:var(--on-navy);font-size:18px;line-height:1.55;max-width:38ch}
-.std__list{border-top:1px solid rgba(255,255,255,.24)}
-.std__list li{display:grid;gap:2px;padding:18px 0 19px;border-bottom:1px solid rgba(255,255,255,.24)}
-.std__list b{position:relative;padding-left:26px;color:#fff;font-size:clamp(24px,2.2vw,30px);font-weight:400;letter-spacing:-.02em;line-height:1.2}
-/* a green tick against each standard, the way an inspector marks a checked line */
-.std__list b::before{content:"";position:absolute;left:0;top:50%;width:12px;height:7px;border:solid #4fd197;border-width:0 0 2px 2px;transform:translate(1px,-75%) rotate(-45deg)}
-.std__list span{padding-left:26px;color:var(--on-navy);font-size:16px;line-height:1.5}
-@media (min-width:640px){
-  .std__list li{grid-template-columns:minmax(0,.8fr) minmax(0,2fr);column-gap:24px;align-items:baseline}
-  .std__list span{padding-left:0}
-}
+/* the standards: an index, one ruled row each, the code large and its name beside it */
+.std__head{display:grid;gap:20px}
+.std h2{color:#fff;font-size:clamp(38px,4.4vw,64px);line-height:1;letter-spacing:-.04em;max-width:16ch}
+.std__head p{color:var(--on-navy);font-size:clamp(17px,1.35vw,19px);line-height:1.55;max-width:42ch}
+.std__list{margin-top:clamp(36px,6vh,64px);border-top:1px solid rgba(255,255,255,.28)}
+.std__list li{display:grid;gap:8px;padding:clamp(16px,2.4vh,22px) 0;border-bottom:1px solid rgba(255,255,255,.28)}
+.std__list b{color:#fff;font-size:clamp(30px,3.4vw,48px);font-weight:300;letter-spacing:-.03em;line-height:1}
+.std__list span{display:flex;align-items:flex-start;gap:12px;color:var(--on-navy);font-size:16px;line-height:1.4}
+.std__tick{flex:none;width:22px;height:22px;margin-top:.02em;color:#5fd6a0}   /* level with the first line */
 @media (min-width:1024px){
-  .std__grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
-  .std__head{grid-column:1 / span 6;margin-top:-.1em}
-  .std__list{grid-column:7 / -1}
+  .std__head,.std__list li{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+  .std__head{align-items:end}
+  .std h2{grid-column:1 / span 7}
+  .std__head p{grid-column:8 / -1;padding-bottom:.3em}
+  .std__list li{align-items:center}
+  .std__list b{grid-column:1 / span 7}
+  .std__list span{grid-column:8 / -1;font-size:17px}
 }
 .foot{position:relative;padding:0 0 clamp(40px,8vh,72px)}
 .closing--short .foot{padding-top:clamp(40px,6vh,56px)}
@@ -205,5 +181,4 @@ main > section{flex:1 0 auto}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;transition-delay:0s!important}
   .js [data-enter] .rise{opacity:1;transform:none}
-  .stage__ctrl{display:none}
 }

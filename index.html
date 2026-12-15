@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=cbcc7779">
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-in')},1600)</script>
 </head>
 <body>
@@ -52,45 +52,35 @@
 </header>
 
 <main id="main">
-  <!-- hero: an airframe drawn live in 3D. It builds nose to tail, an inspection plane
-       sweeps along it reading out stations, and it turns toward the pointer (assets/airframe.js) -->
-  <section class="hero air" id="top" data-enter aria-labelledby="hero-h">
-    <div class="air__view"><canvas id="airframe" aria-hidden="true"></canvas></div>
-    <div class="wrap air__title">
-      <h1 id="hero-h" class="rise" style="--d:0" data-air-avoid><span>Aviation engineering,</span> <span>made in <em>Pakistan</em></span></h1>
-    </div>
-    <div class="wrap air__body">
-      <div class="air__side" data-air-avoid>
+  <section class="hero" id="top" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <h1 id="hero-h" class="rise" style="--d:0"><span>Aviation engineering,</span> <span>made in <em>Pakistan</em></span></h1>
+      <div class="hero__side">
         <p class="rise" style="--d:1">Pavenautics provides indigenous solutions for precision aviation manufacturing at a nationally unmatched scale through its state of the art facility, industry specialists, and leading engineers.</p>
         <div class="hero__actions rise" style="--d:2">
-          <a class="btn" href="contact/">Contact us<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn" href="contact/">Contact us<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn btn--line" href="careers/">See open roles</a>
         </div>
       </div>
     </div>
-    <button class="stage__ctrl" id="air-toggle" type="button" aria-pressed="false" aria-label="Pause the animation">
-        <svg class="pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="2.6" height="10" rx="1" fill="currentColor"/><rect x="8.4" y="2" width="2.6" height="10" rx="1" fill="currentColor"/></svg>
-        <svg class="play" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.2v9.6a.6.6 0 0 0 .9.5l7.4-4.8a.6.6 0 0 0 0-1L4.9 1.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
-        <span class="stage__ctrl-label">Pause</span>
-      </button>
   </section>
 </main>
 
-<!-- standards band and footer, one navy screen -->
+<!-- the standards band and the footer, on navy -->
 <footer class="closing std" aria-labelledby="std-h">
   <div class="closing__body">
-    <div class="wrap std__grid">
+    <div class="wrap">
       <div class="std__head">
         <h2 id="std-h">Compliant with international aviation standards</h2>
         <p>Our quality system, our inspection and our production follow the standards that aircraft makers require of their suppliers.</p>
       </div>
       <ul class="std__list" aria-label="Aviation standards Pavenautics complies with">
-          <li><b>AS9100</b><span>Quality management for aviation, space and defence</span></li>
-          <li><b>ISO 9001</b><span>Quality management systems</span></li>
-          <li><b>AS9102</b><span>First article inspection</span></li>
-          <li><b>AS9103</b><span>Variation management of key characteristics</span></li>
-          <li><b>AS9145</b><span>Product quality planning and part approval</span></li>
-          <li><b>AS9146</b><span>Foreign object damage prevention</span></li>
+          <li><b>AS9100</b><span><svg class="std__tick" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 11.3l3 3 5.8-6.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Quality management for aviation, space and defence</span></li>
+          <li><b>ISO 9001</b><span><svg class="std__tick" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 11.3l3 3 5.8-6.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Quality management systems</span></li>
+          <li><b>AS9102</b><span><svg class="std__tick" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 11.3l3 3 5.8-6.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>First article inspection</span></li>
+          <li><b>AS9103</b><span><svg class="std__tick" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 11.3l3 3 5.8-6.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Variation management of key characteristics</span></li>
+          <li><b>AS9145</b><span><svg class="std__tick" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 11.3l3 3 5.8-6.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Product quality planning and part approval</span></li>
+          <li><b>AS9146</b><span><svg class="std__tick" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 11.3l3 3 5.8-6.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Foreign object damage prevention</span></li>
       </ul>
     </div>
   </div>
@@ -107,7 +97,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js" defer></script>
-<script src="assets/airframe.js" defer></script>
+<script src="assets/site.js?v=a900b95d" defer></script>
 </body>
 </html>
