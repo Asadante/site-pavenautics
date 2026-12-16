@@ -15,7 +15,7 @@ The company site for pavenautics.com: plain HTML, CSS and JavaScript with no bui
 
 ### Link previews (WhatsApp, LinkedIn, Slack and the like)
 
-Each page's `<head>` has Open Graph and Twitter tags: title, description, address and a 1200x630 picture. Chat apps read these without running any script, so every address in them has to be absolute and has to serve the site. While the site is only on GitHub Pages they use `https://asadante.github.io/site-pavenautics/`. Once pavenautics.com points at the site, replace that address with `https://pavenautics.com/` in all four pages (`index.html`, `careers/index.html`, `contact/index.html`, `404.html`). Keep each picture under about 300 KB, as WhatsApp skips larger ones.
+Each page's `<head>` has Open Graph and Twitter tags: title, description, address and a 1200x630 picture. Chat apps read these without running any script, so every address in them has to be absolute and has to serve the site. They use `https://pavenautics.com/`, where the site is hosted (Nayatel cPanel). If the site ever moves to another address, change it in all four pages (`index.html`, `careers/index.html`, `contact/index.html`, `404.html`). Keep each picture under about 300 KB, as WhatsApp skips larger ones.
 
 Chat apps keep a preview for a while after the first time a link is shared. To see a change straight away, share the link with something new on the end, such as `?v=2`.
 
@@ -40,7 +40,11 @@ Open the page's `index.html` and edit the text between the tags. The things most
 
 GitHub Pages serves this repository (`Asadante/site-pavenautics`) from the `main` branch: Settings, then Pages, then "Deploy from a branch", branch `main`, folder `/ (root)`. Until the custom domain is set up, the site is at https://asadante.github.io/site-pavenautics/.
 
-### Custom domain (pavenautics.com)
+### Publishing on Nayatel (cPanel)
+
+pavenautics.com is hosted on Nayatel's cPanel shared hosting. To publish, upload every file except `README.md`, `.gitignore` and `.nojekyll` into `public_html`, keeping the folders. The simplest way is to zip them with the files at the top of the zip (not inside a folder), then in cPanel open File Manager, go into `public_html`, Upload the zip, select it and choose Extract. `.htaccess` comes with them: it sends `http://` and `www.` to `https://pavenautics.com`, shows `404.html` for missing addresses, and sets compression and browser caching. File Manager hides it unless Settings, then "Show Hidden Files (dotfiles)", is ticked.
+
+### Custom domain on GitHub Pages (pavenautics.com)
 
 0. Recommended first: verify the domain with GitHub so nobody else can ever point it at their own site. On GitHub, open your profile's Settings, then Pages, then "Add a domain", type `pavenautics.com`, and GitHub shows a TXT record. Send it to Nayatel along with the records below.
 1. Ask the DNS provider (Nayatel) to add these records and change nothing else. The MX and other mail records for the Zimbra mailboxes must stay as they are.
@@ -60,6 +64,6 @@ GitHub Pages serves this repository (`Asadante/site-pavenautics`) from the `main
    Any existing A, AAAA or CNAME record for `@` or `www` that points somewhere else has to be removed, or visitors will be sent to two places.
 2. In Settings, then Pages, type `pavenautics.com` under "Custom domain" and press Save. GitHub adds a `CNAME` file to the branch for you.
 3. Once the DNS check turns green (from a few minutes up to a day), tick "Enforce HTTPS".
-4. Switch the link-preview addresses to pavenautics.com (see "Link previews" above).
+4. The link-preview addresses already use pavenautics.com (see "Link previews" above).
 
 The 404 page links to `/assets/...` from the site root, so it shows correctly once the site is on pavenautics.com.
