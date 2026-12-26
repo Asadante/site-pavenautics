@@ -34,7 +34,7 @@ Open the page's `index.html` and edit the text between the tags. The things most
 - **Email address**: `contact/index.html`, the `info@pavenautics.com` lines.
 - **Standards on the home page**: `index.html`, the list under "Compliant with international aviation standards". List only standards Pavenautics actually meets.
 - **Address and phone**: `contact/index.html` has a commented-out block, ready to fill in, just under the email lines.
-- **Careers portal**: if you get one, set `PORTAL_URL` near the bottom of `careers/index.html`. Until then "See open roles" goes to the Contact page.
+- **Careers portal**: "See open roles" on the "We're hiring" page goes to https://careers.pavenautics.com/, a separate app on the same hosting. If its address changes, set `PORTAL_URL` near the bottom of `careers/index.html` and the links marked `data-portal` in the same file.
 
 ## Hosting
 
